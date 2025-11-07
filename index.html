@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparación para la Universidad</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Contenedor principal */
+        .main-container {
+            min-height: calc(100% - 80px);
+            padding: 2rem;
+        }
+        
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Sección Inicio */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Sección Nosotros */
+        .about-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .about-title {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .about-content {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f5f7fa;
+            border-radius: 10px;
+        }
+        
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .team-name {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        
+        /* Sección Contacto */
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 3rem;
+        }
+        
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: #25D366;
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-button:hover {
+            background: #20BA5A;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-icon {
+            font-size: 2rem;
+        }
+        
+        /* Sección Blog */
+        .blog-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .blog-title {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .blog-card {
+            background: #f5f7fa;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-card-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-date {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-excerpt {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Secciones ocultas */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navegación -->
+  <nav>
+   <div class="nav-container">
+    <div class="nav-brand" id="site-title">
+     Preparación para la Universidad
+    </div>
+    <ul class="nav-links">
+     <li><a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a></li>
+     <li><a href="#nosotros" class="nav-link" data-section="nosotros">Nosotros</a></li>
+     <li><a href="#contacto" class="nav-link" data-section="contacto">Contacto</a></li>
+     <li><a href="#blog" class="nav-link" data-section="blog">Blog</a></li>
+    </ul>
+   </div>
+  </nav>
+  <div class="main-container">
+   <div class="content-wrapper"><!-- Sección Inicio -->
+    <section id="inicio" class="section active">
+     <div class="hero-section">
+      <h1 class="hero-title" id="hero-title">Tu Camino a la Universidad</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Preparación integral para tu futuro académico</p>
+     </div>
+     <div class="features-grid">
+      <div class="feature-card">
+       <div class="feature-icon">
+        📚
+       </div>
+       <h3 class="feature-title">Cursos Especializados</h3>
+       <p>Programas diseñados para fortalecer tus conocimientos en áreas clave</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        🎯
+       </div>
+       <h3 class="feature-title">Orientación Vocacional</h3>
+       <p>Descubre tu verdadera vocación y elige la carrera perfecta para ti</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        ✍️
+       </div>
+       <h3 class="feature-title">Preparación de Exámenes</h3>
+       <p>Estrategias efectivas para superar los exámenes de admisión</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        👥
+       </div>
+       <h3 class="feature-title">Tutorías Personalizadas</h3>
+       <p>Atención individual adaptada a tus necesidades específicas</p>
+      </div>
+     </div>
+    </section><!-- Sección Nosotros -->
+    <section id="nosotros" class="section">
+     <div class="about-section">
+      <h2 class="about-title" id="about-title">Sobre Nosotros</h2>
+      <div class="about-content">
+       <p>Somos un equipo de profesionales dedicados a guiar a los estudiantes en su camino hacia la educación superior. Con más de 10 años de experiencia, hemos ayudado a miles de jóvenes a alcanzar sus metas académicas.</p>
+       <p>Nuestra misión es proporcionar las herramientas, conocimientos y apoyo necesarios para que cada estudiante pueda ingresar a la universidad de sus sueños y tener éxito en su vida académica.</p>
+       <p>Creemos en el potencial de cada estudiante y trabajamos incansablemente para desarrollar programas personalizados que se adapten a las necesidades individuales de aprendizaje.</p>
+      </div>
+      <div class="team-grid">
+       <div class="team-member">
+        <div class="team-avatar">
+         👨‍🏫
+        </div>
+        <div class="team-name">
+         Dr. Carlos Méndez
+        </div>
+        <div class="team-role">
+         Director Académico
+        </div>
+       </div>
+       <div class="team-member">
+        <div class="team-avatar">
+         👩‍🏫
+        </div>
+        <div class="team-name">
+         Lic. María González
+        </div>
+        <div class="team-role">
+         Coordinadora de Tutorías
+        </div>
+       </div>
+       <div class="team-member">
+        <div class="team-avatar">
+         👨‍💼
+        </div>
+        <div class="team-name">
+         Lic. Roberto Silva
+        </div>
+        <div class="team-role">
+         Orientador Vocacional
+        </div>
+       </div>
+       <div class="team-member">
+        <div class="team-avatar">
+         👩‍💼
+        </div>
+        <div class="team-name">
+         Lic. Ana Torres
+        </div>
+        <div class="team-role">
+         Especialista en Admisiones
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Sección Contacto -->
+    <section id="contacto" class="section">
+     <div class="contact-section">
+      <h2 class="contact-title" id="contact-title">Contáctanos</h2>
+      <p class="contact-info">¿Tienes preguntas? ¡Estamos aquí para ayudarte! Comunícate con nosotros a través de WhatsApp y resolveremos todas tus dudas.</p><a href="https://wa.me/60030225" target="_blank" rel="noopener noreferrer" class="whatsapp-button" id="whatsapp-link"> <span class="whatsapp-icon">💬</span> <span>Enviar mensaje por WhatsApp</span> </a>
+      <div style="margin-top: 3rem; color: #555;">
+       <p><strong>Horario de atención:</strong></p>
+       <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+       <p>Sábados: 9:00 AM - 2:00 PM</p>
+      </div>
+     </div>
+    </section><!-- Sección Blog -->
+    <section id="blog" class="section">
+     <div class="blog-section">
+      <h2 class="blog-title" id="blog-title">Blog Educativo</h2>
+      <div class="blog-grid">
+       <div class="blog-card">
+        <div class="blog-image">
+         📖
+        </div>
+        <div class="blog-content">
+         <h3 class="blog-card-title">Cómo elegir la carrera universitaria correcta</h3>
+         <p class="blog-date">15 de Enero, 2024</p>
+         <p class="blog-excerpt">Descubre los factores clave que debes considerar al momento de elegir tu carrera universitaria y asegurar tu éxito profesional.</p>
+        </div>
+       </div>
+       <div class="blog-card">
+        <div class="blog-image">
+         🎓
+        </div>
+        <div class="blog-content">
+         <h3 class="blog-card-title">10 consejos para aprobar el examen de admisión</h3>
+         <p class="blog-date">10 de Enero, 2024</p>
+         <p class="blog-excerpt">Estrategias probadas que te ayudarán a prepararte efectivamente y obtener los mejores resultados en tu examen de admisión.</p>
+        </div>
+       </div>
+       <div class="blog-card">
+        <div class="blog-image">
+         💡
+        </div>
+        <div class="blog-content">
+         <h3 class="blog-card-title">Técnicas de estudio efectivas para universitarios</h3>
+         <p class="blog-date">5 de Enero, 2024</p>
+         <p class="blog-excerpt">Aprende métodos de estudio comprobados que te permitirán maximizar tu aprendizaje y mejorar tu rendimiento académico.</p>
+        </div>
+       </div>
+       <div class="blog-card">
+        <div class="blog-image">
+         🌟
+        </div>
+        <div class="blog-content">
+         <h3 class="blog-card-title">Becas y financiamiento universitario</h3>
+         <p class="blog-date">1 de Enero, 2024</p>
+         <p class="blog-excerpt">Guía completa sobre las opciones de becas disponibles y cómo acceder a financiamiento para tu educación superior.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: "Preparación para la Universidad",
+            hero_title: "Tu Camino a la Universidad",
+            hero_subtitle: "Preparación integral para tu futuro académico",
+            about_title: "Sobre Nosotros",
+            contact_title: "Contáctanos",
+            blog_title: "Blog Educativo",
+            whatsapp_number: "60030225",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            background_color: "#f5f7fa",
+            text_color: "#333333",
+            accent_color: "#25D366"
+        };
+
+        // Navegación entre secciones
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const targetSection = link.getAttribute('data-section');
+                    
+                    // Remover clase active de todos los links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Ocultar todas las secciones
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Mostrar sección seleccionada
+                    document.getElementById(targetSection).classList.add('active');
+                    
+                    // Scroll al inicio
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        async function onConfigChange(config) {
+            const siteTitle = config.site_title || defaultConfig.site_title;
+            const heroTitle = config.hero_title || defaultConfig.hero_title;
+            const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+            const aboutTitle = config.about_title || defaultConfig.about_title;
+            const contactTitle = config.contact_title || defaultConfig.contact_title;
+            const blogTitle = config.blog_title || defaultConfig.blog_title;
+            const whatsappNumber = config.whatsapp_number || defaultConfig.whatsapp_number;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+
+            // Actualizar textos
+            document.getElementById('site-title').textContent = siteTitle;
+            document.getElementById('hero-title').textContent = heroTitle;
+            document.getElementById('hero-subtitle').textContent = heroSubtitle;
+            document.getElementById('about-title').textContent = aboutTitle;
+            document.getElementById('contact-title').textContent = contactTitle;
+            document.getElementById('blog-title').textContent = blogTitle;
+            
+            // Actualizar enlace de WhatsApp
+            const whatsappLink = document.getElementById('whatsapp-link');
+            whatsappLink.href = `https://wa.me/${whatsappNumber}`;
+
+            // Aplicar colores
+            const nav = document.querySelector('nav');
+            nav.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+
+            const heroSection = document.querySelector('.hero-section');
+            heroSection.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #c3cfe2 100%)`;
+
+            document.querySelectorAll('.hero-title, .about-title, .contact-title, .blog-title, .feature-title, .team-role, .blog-date').forEach(el => {
+                el.style.color = primaryColor;
+            });
+
+            document.querySelectorAll('.about-content, .contact-info, .blog-excerpt').forEach(el => {
+                el.style.color = textColor;
+            });
+
+            const whatsappButton = document.querySelector('.whatsapp-button');
+            whatsappButton.style.background = accentColor;
+
+            document.querySelectorAll('.blog-image, .team-avatar').forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["contact_title", config.contact_title || defaultConfig.contact_title],
+                ["blog_title", config.blog_title || defaultConfig.blog_title],
+                ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number]
+            ]);
+        }
+
+        // Inicializar
+        setupNavigation();
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ade070229db536',t:'MTc2MjUyOTQ3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
